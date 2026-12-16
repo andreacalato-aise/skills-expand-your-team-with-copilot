@@ -539,7 +539,8 @@ footer {
 
 .category-filters,
 .day-filters,
-.time-filters {
+.time-filters,
+.difficulty-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -547,7 +548,8 @@ footer {
 
 .category-filter,
 .day-filter,
-.time-filter {
+.time-filter,
+.difficulty-filter {
   background-color: var(--background);
   border: 1px solid var(--border);
   color: var(--text-primary);
@@ -560,7 +562,8 @@ footer {
 
 .category-filter.active,
 .day-filter.active,
-.time-filter.active {
+.time-filter.active,
+.difficulty-filter.active {
   background-color: var(--primary);
   color: white;
   border-color: var(--primary-dark);
@@ -568,7 +571,8 @@ footer {
 
 .category-filter:hover,
 .day-filter:hover,
-.time-filter:hover {
+.time-filter:hover,
+.difficulty-filter:hover {
   background-color: var(--primary-light);
   color: white;
 }
@@ -617,6 +621,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
@@ -663,4 +670,38 @@ footer {
 
 #logout-button:hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Dark mode */
+body.dark-mode {
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-primary: #e8e8e8;
+  --text-secondary: #bbbbbb;
+  --border: #3a3a3a;
+  --border-light: #303030;
+  --border-focus: #555555;
+  --primary: #283593;
+  --primary-light: #5c6bc0;
+  --primary-dark: #1a237e;
+  --info-light: #263238;
+  --success-light: #1b3a1d;
+  --warning-light: #4a3a16;
+  --error-light: #4a1d20;
+}
+
+body.dark-mode section,
+body.dark-mode .sidebar-filters,
+body.dark-mode .activity-card,
+body.dark-mode .modal-content {
+  background-color: var(--surface);
+}
+
+body.dark-mode .activity-tag {
+  filter: brightness(0.75);
+}
+
+body.dark-mode .search-box input {
+  background-color: var(--surface);
+  color: var(--text-primary);
 }
